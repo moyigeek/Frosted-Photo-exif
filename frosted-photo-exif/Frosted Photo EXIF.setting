@@ -1,0 +1,237 @@
+{
+    Tools = ordered() {
+    FrostedPhotoEXIF = MacroOperator {
+        Inputs = ordered() {
+            MainInput1 = InstanceInput { SourceOp = "SourcePhoto", Source = "Input", },
+            Input1 = InstanceInput { SourceOp = "FrostedControls", Source = "PhotoSize", Name = "Photo Size", Default = 0.82, },
+            Input2 = InstanceInput { SourceOp = "FrostedControls", Source = "Corners", Name = "Corner Radius", Default = 0.074, },
+            Input3 = InstanceInput { SourceOp = "FrostedControls", Source = "BlurAmount", Name = "Background Blur", Default = 58, },
+            Input4 = InstanceInput { SourceOp = "FrostedControls", Source = "Dim", Name = "Background Dim", Default = 0.19, },
+            Input5 = InstanceInput { SourceOp = "FrostedControls", Source = "ShadowOpacity", Name = "Shadow Strength", Default = 0.66, },
+            Input6 = InstanceInput { SourceOp = "FrostedControls", Source = "ShadowBlur", Name = "Shadow Softness", Default = 53, },
+            Input7 = InstanceInput { SourceOp = "FrostedControls", Source = "ShadowOffset", Name = "Shadow Offset", Default = 0.012, },
+            Input8 = InstanceInput { SourceOp = "FrostedControls", Source = "CaptionSize", Name = "EXIF Size", Default = 1, },
+            Input9 = InstanceInput { SourceOp = "FrostedControls", Source = "CaptionY", Name = "EXIF Position Y", Default = 0.054, },
+            Input10 = InstanceInput { SourceOp = "FrostedControls", Source = "CaptionOpacity", Name = "EXIF Opacity", Default = 1, },
+            Input11 = InstanceInput { SourceOp = "Camera", Source = "StyledText", Name = "Camera / Model", },
+            Input12 = InstanceInput { SourceOp = "Exposure", Source = "StyledText", Name = "Focal / Aperture / Shutter / ISO", },
+            Input13 = InstanceInput { SourceOp = "FrostedControls", Source = "Width", Name = "Canvas Width", Default = 3840, },
+            Input14 = InstanceInput { SourceOp = "FrostedControls", Source = "Height", Name = "Canvas Height", Default = 2160, },
+        },
+        Outputs = { MainOutput1 = InstanceOutput { SourceOp = "PrintPhoto", Source = "Output", }, },
+        ViewInfo = GroupInfo { Pos = { 0, 0 } },
+        Tools = ordered() {
+        SourcePhoto = Transform {
+            Inputs = {
+            },
+            ViewInfo = OperatorInfo { Pos = { -220, 0 } },
+        },
+        FrostedControls = Background {
+            Inputs = {
+                UseFrameFormatSettings = Input { Value = 0, },
+                Width = Input { Value = 3840, },
+                Height = Input { Value = 2160, },
+                TopLeftRed = Input { Value = 0, },
+                TopLeftGreen = Input { Value = 0, },
+                TopLeftBlue = Input { Value = 0, },
+                TopLeftAlpha = Input { Value = 1, },
+                PhotoSize = Input { Value = 0.82, },
+                Corners = Input { Value = 0.074, },
+                BlurAmount = Input { Value = 58, },
+                Dim = Input { Value = 0.19, },
+                ShadowOpacity = Input { Value = 0.66, },
+                ShadowBlur = Input { Value = 53, },
+                ShadowOffset = Input { Value = 0.012, },
+                CaptionSize = Input { Value = 1, },
+                CaptionY = Input { Value = 0.054, },
+                CaptionOpacity = Input { Value = 1, },
+            },
+            UserControls = ordered() {
+                PhotoSize = { LINKS_Name = "Photo Size", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.82, INP_MinScale = 0.25, INP_MaxScale = 0.86, INP_MinAllowed = 0.25, INP_MaxAllowed = 0.86, ICS_ControlPage = "Controls", },
+                Corners = { LINKS_Name = "Corner Radius", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.074, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", },
+                BlurAmount = { LINKS_Name = "Background Blur", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 58, INP_MinScale = 0, INP_MaxScale = 160, INP_MinAllowed = 0, INP_MaxAllowed = 160, ICS_ControlPage = "Controls", },
+                Dim = { LINKS_Name = "Background Dim", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.19, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", },
+                ShadowOpacity = { LINKS_Name = "Shadow Strength", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.66, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", },
+                ShadowBlur = { LINKS_Name = "Shadow Softness", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 53, INP_MinScale = 0, INP_MaxScale = 140, INP_MinAllowed = 0, INP_MaxAllowed = 140, ICS_ControlPage = "Controls", },
+                ShadowOffset = { LINKS_Name = "Shadow Offset", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.012, INP_MinScale = 0, INP_MaxScale = 0.05, INP_MinAllowed = 0, INP_MaxAllowed = 0.05, ICS_ControlPage = "Controls", },
+                CaptionSize = { LINKS_Name = "EXIF Size", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 1, INP_MinScale = 0.5, INP_MaxScale = 1.25, INP_MinAllowed = 0.5, INP_MaxAllowed = 1.25, ICS_ControlPage = "Controls", },
+                CaptionY = { LINKS_Name = "EXIF Position Y", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.054, INP_MinScale = 0.042, INP_MaxScale = 0.95, INP_MinAllowed = 0.042, INP_MaxAllowed = 0.95, ICS_ControlPage = "Controls", },
+                CaptionOpacity = { LINKS_Name = "EXIF Opacity", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 1, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", },
+            },
+            ViewInfo = OperatorInfo { Pos = { -220, 132 } },
+        },
+        ClearCanvas = Background {
+            Inputs = {
+                UseFrameFormatSettings = Input { Value = 0, },
+                Width = Input { Value = 3840, Expression = "FrostedControls.Width", },
+                Height = Input { Value = 2160, Expression = "FrostedControls.Height", },
+                TopLeftAlpha = Input { Value = 0, },
+            },
+            ViewInfo = OperatorInfo { Pos = { -220, -99 } },
+        },
+        FillCanvas = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "FrostedControls", Source = "Output", },
+                Foreground = Input { SourceOp = "SourcePhoto", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+                Size = Input { Value = 1, Expression = ":return 1.04*math.max(FrostedControls.Width/SourcePhoto.Output.Width,FrostedControls.Height/SourcePhoto.Output.Height)", },
+                FilterMethod = Input { Value = 8, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 0, 132 } },
+        },
+        Defocus = Blur {
+            Inputs = {
+                Input = Input { SourceOp = "FillCanvas", Source = "Output", },
+                XBlurSize = Input { Value = 58, Expression = "FrostedControls.BlurAmount*FrostedControls.Height/1080", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 110, 132 } },
+        },
+        Backdrop = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "FrostedControls", Source = "Output", },
+                Foreground = Input { SourceOp = "Defocus", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+                Blend = Input { Value = 0.81, Expression = "1-FrostedControls.Dim", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 220, 132 } },
+        },
+        RoundedCorners = RectangleMask {
+            Inputs = {
+                MaskWidth = Input { Value = 3840, Expression = "FrostedControls.Width", },
+                MaskHeight = Input { Value = 2160, Expression = "FrostedControls.Height", },
+                PixelAspect = Input { Value = { 1, 1 }, },
+                Width = Input { Value = 0.82, Expression = ":return (SourcePhoto.Output.Width*math.min(0.90*FrostedControls.Width/SourcePhoto.Output.Width,FrostedControls.PhotoSize*FrostedControls.Height/SourcePhoto.Output.Height)-1)/FrostedControls.Width", },
+                Height = Input { Value = 0.82, Expression = ":return (SourcePhoto.Output.Height*math.min(0.90*FrostedControls.Width/SourcePhoto.Output.Width,FrostedControls.PhotoSize*FrostedControls.Height/SourcePhoto.Output.Height)-1)/FrostedControls.Height", },
+                Center = Input { Value = { 0.5, 0.53 }, Expression = "Point(0.5,0.53)", },
+                CornerRadius = Input { Value = 0.074, Expression = "FrostedControls.Corners", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 0, -165 } },
+        },
+        PhotoCard = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "ClearCanvas", Source = "Output", },
+                Foreground = Input { SourceOp = "SourcePhoto", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+                Size = Input { Value = 0.82, Expression = ":return math.min(0.90*FrostedControls.Width/SourcePhoto.Output.Width,FrostedControls.PhotoSize*FrostedControls.Height/SourcePhoto.Output.Height)", },
+                Center = Input { Value = { 0.5, 0.53 }, Expression = "Point(0.5,0.53)", },
+                FilterMethod = Input { Value = 8, },
+                EffectMask = Input { SourceOp = "RoundedCorners", Source = "Mask", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 0, -66 } },
+        },
+        Silhouette = ColorGain {
+            Inputs = {
+                Input = Input { SourceOp = "PhotoCard", Source = "Output", },
+                GainRed = Input { Value = 0, },
+                GainGreen = Input { Value = 0, },
+                GainBlue = Input { Value = 0, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+        },
+        Feather = Blur {
+            Inputs = {
+                Input = Input { SourceOp = "Silhouette", Source = "Output", },
+                XBlurSize = Input { Value = 53, Expression = "FrostedControls.ShadowBlur*FrostedControls.Height/1080", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+        },
+        Shadow = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "Backdrop", Source = "Output", },
+                Foreground = Input { SourceOp = "Feather", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+                Blend = Input { Value = 0.66, Expression = "FrostedControls.ShadowOpacity", },
+                Center = Input { Value = { 0.5, 0.488 }, Expression = "Point(0.5,0.5-FrostedControls.ShadowOffset)", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 330, 132 } },
+        },
+        Framed = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "Shadow", Source = "Output", },
+                Foreground = Input { SourceOp = "PhotoCard", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 440, 132 } },
+        },
+        Camera = TextPlus {
+            Inputs = {
+                UseFrameFormatSettings = Input { Value = 0, },
+                Width = Input { Value = 3840, Expression = "FrostedControls.Width", },
+                Height = Input { Value = 2160, Expression = "FrostedControls.Height", },
+                StyledText = Input { Value = "", },
+                Font = Input { Value = "Arial", },
+                Style = Input { Value = "Bold Italic", },
+                Size = Input { Value = 0.0219375, Expression = ":return 0.039*(math.min(FrostedControls.Height/FrostedControls.Width,1,78.000000)*FrostedControls.CaptionSize)", },
+                Center = Input { Value = { 0.5, 0.07 }, Expression = ":return Point(0.5+(0.000000)*(math.min(FrostedControls.Height/FrostedControls.Width,1,78.000000)*FrostedControls.CaptionSize),FrostedControls.CaptionY+0.017)", },
+                HorizontalJustificationNew = Input { Value = 3, },
+                VerticalJustificationNew = Input { Value = 3, },
+                Red1 = Input { Value = 1, },
+                Green1 = Input { Value = 1, },
+                Blue1 = Input { Value = 1, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 440, -165 } },
+        },
+        Exposure = TextPlus {
+            Inputs = {
+                UseFrameFormatSettings = Input { Value = 0, },
+                Width = Input { Value = 3840, Expression = "FrostedControls.Width", },
+                Height = Input { Value = 2160, Expression = "FrostedControls.Height", },
+                StyledText = Input { Value = "", },
+                Font = Input { Value = "Arial", },
+                Style = Input { Value = "Italic", },
+                Size = Input { Value = 0.0140625, Expression = ":return 0.025*(math.min(FrostedControls.Height/FrostedControls.Width,1,78.000000)*FrostedControls.CaptionSize)", },
+                Center = Input { Value = { 0.5, 0.07 }, Expression = ":return Point(0.5+(0.000000)*(math.min(FrostedControls.Height/FrostedControls.Width,1,78.000000)*FrostedControls.CaptionSize),FrostedControls.CaptionY-0.020)", },
+                HorizontalJustificationNew = Input { Value = 3, },
+                VerticalJustificationNew = Input { Value = 3, },
+                Red1 = Input { Value = 1, },
+                Green1 = Input { Value = 1, },
+                Blue1 = Input { Value = 1, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 550, -165 } },
+        },
+        Lettering = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "Camera", Source = "Output", },
+                Foreground = Input { SourceOp = "Exposure", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 550, -99 } },
+        },
+        Ink = ColorGain {
+            Inputs = {
+                Input = Input { SourceOp = "Lettering", Source = "Output", },
+                GainRed = Input { Value = 0, },
+                GainGreen = Input { Value = 0, },
+                GainBlue = Input { Value = 0, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 660, -99 } },
+        },
+        TypeShade = Blur {
+            Inputs = {
+                Input = Input { SourceOp = "Ink", Source = "Output", },
+                XBlurSize = Input { Value = 4, Expression = "4*FrostedControls.Height/1080", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 660, -33 } },
+        },
+        CaptionLayer = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "TypeShade", Source = "Output", },
+                Foreground = Input { SourceOp = "Lettering", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+            },
+            ViewInfo = OperatorInfo { Pos = { 770, -33 } },
+        },
+        PrintPhoto = Merge {
+            Inputs = {
+                Background = Input { SourceOp = "Framed", Source = "Output", },
+                Foreground = Input { SourceOp = "CaptionLayer", Source = "Output", },
+                PerformDepthMerge = Input { Value = 0, },
+                Blend = Input { Value = 1, Expression = "FrostedControls.CaptionOpacity", },
+            },
+            ViewInfo = OperatorInfo { Pos = { 770, 132 } },
+        },
+        },
+    },
+    },
+    ActiveTool = "FrostedPhotoEXIF"
+}

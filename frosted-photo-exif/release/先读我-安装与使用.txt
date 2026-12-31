@@ -1,0 +1,109 @@
+Frosted Photo EXIF · 圆角照片模板
+版本：1.0.0（2026-12-30）
+
+一、这是什么
+
+同一张照片作为模糊背景，前景保留原比例并加上圆角和柔和阴影。
+下方显示相机品牌、机型、焦距、光圈、快门和 ISO。
+此款为无白边的圆角照片样式。
+
+包内有两个入口：
+  自动读取版：Frosted Photo EXIF.py，在工作区的脚本菜单里使用。
+  拖放特效版：Frosted Photo EXIF.setting，文字在检查器中手动填写。
+
+二、适用环境
+
+本包面向 Windows 的 DaVinci Resolve Studio。
+已经在 Windows + DaVinci Resolve Studio 21 Public Beta 中使用。
+其他版本、免费版以及 macOS/Linux 未在本次打包中验证。
+
+安装本包无需 Python；运行自动读取版需要 Resolve 能识别的
+64 位 Python 3 环境。脚本只使用 Python 标准库，无需 pip 安装依赖。
+拖放特效版无需运行 Python。
+
+三、安装
+
+1. 先把整个 ZIP 完整解压到一个文件夹。
+2. 双击 Install-Windows.cmd，等待“安装完成”。
+3. 重新启动 DaVinci Resolve。
+
+安装器将文件复制到当前用户的 Resolve 目录，无需管理员权限。
+如果已有同名文件且内容不同，安装器会先备份旧文件，
+并在窗口中显示备份位置。不要只从压缩包内打开安装器。
+
+四、自动读取相机参数
+
+1. 把照片导入达芬奇媒体池，并打开一条时间线。
+2. 切到“剪辑”页，打开“工作区 → 脚本 → Frosted Photo EXIF”。
+3. 按需要选择：
+   “应用到当前照片”：播放头放在时间线照片上，新增一份 Fusion 合成；
+   原合成可以从片段的 Fusion 合成菜单切回。
+   “添加到 V2”：从播放头开始，按文件名排序批量加入媒体池的照片。
+   未检测到选中照片时，窗口会显示当前媒体夹的照片数量。
+4. 批量添加前，确认 V2 已启用、未锁定，并留出足够空位。
+   片段长度使用达芬奇的标准静帧时长设置。
+
+无需先给照片拖入特效，再运行此脚本。
+
+支持 JPEG、TIFF、PNG 的原生 EXIF，以及 JPEG、PNG 内嵌的 XMP。
+包括把拍摄信息保存在 XMP 区块里的 PNG。
+缺少的字段会尝试用达芬奇的素材属性和元数据补齐。
+不读取外置 .xmp 边车文件；缺失参数不会凭空生成。
+其他静帧格式能否使用，取决于达芬奇是否把它识别为静帧、
+以及能否提供素材元数据。
+
+拍摄信息是在运行脚本时写入的；替换原照片后，需要重新运行。
+没有读取到信息时会保留空白，可在 Fusion 页的
+Brand / Model / Exposure 节点中手动填写。
+
+五、拖放特效版
+
+1. 在剪辑页的特效库中搜索 Frosted Photo EXIF。
+2. 将特效拖到照片片段上，在检查器中手填相机和曝光参数。
+3. 默认画布为 3840 × 2160。其他分辨率或竖屏项目，
+   请调整 Canvas Width / Canvas Height。
+
+拖放版不会自动读取文件 EXIF。需要自动读取时请使用脚本入口。
+
+六、调整样式
+
+自动读取版：进入 Fusion，选中 FrostedControls：
+  Photo Size：照片大小
+  Corner Radius：圆角
+  Background Blur / Background Dim：背景模糊、压暗
+  Shadow Strength / Softness / Offset：阴影
+  EXIF Size / Position Y / Opacity：文字大小、纵向位置、透明度
+
+EXIF Opacity 设为 0 可隐藏文字。
+使用系统 Arial 字体，不依赖额外图标、音乐或在线服务。
+
+七、手动安装与排查
+
+按 Win + R，粘贴以下路径并回车：
+%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion
+
+将包内 Fusion 文件夹下的文件放到对应目录：
+  Scripts\Edit\Frosted Photo EXIF.py
+  Templates\Edit\Effects\Frosted Photo EXIF.setting
+
+目录不存在时可自行创建。复制后重启达芬奇。
+
+找不到脚本或特效：确认 ZIP 已完整解压，且目录没有多嵌套一层。
+脚本提示无法加载 Python：先配置 Resolve 可识别的 64 位 Python 3。
+提示没有照片：将播放头放在时间线照片上，或打开含照片的媒体池文件夹。
+参数为空：确认操作的原文件含拍摄信息，且使用的是脚本入口。
+
+本包已包含文字节点命名冲突导致黑屏的修复，
+以及 PNG 内嵌 XMP 参数读取的修复。
+安装新版只更新模板文件，不会自动改写旧时间线里的已生成合成。
+旧合成需要使用新版脚本重新应用；建议先复制时间线再操作。
+
+八、卸载与分享
+
+关闭达芬奇，删除上述两个已安装文件，即可从菜单中移除本工具。
+如需恢复安装器备份的旧版文件，可按原目录结构复制回去。
+已生成的时间线合成不会随卸载而自动删除。
+
+可以把整个 ZIP 分享给别人，保留 LICENSE.txt 和 LICENSE-UPSTREAM.txt。
+包内只含本工具的模板、脚本、说明和安装器，不含照片或项目文件。
+source 文件夹提供生成拖放特效的脚本及说明，方便继续修改。
